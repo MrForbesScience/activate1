@@ -1,0 +1,370 @@
+:root {
+  --ink: #162033;
+  --muted: #5c667a;
+  --paper: #fbfcff;
+  --line: #d9e0ea;
+  --biology: #238646;
+  --biology-soft: #eaf7ee;
+  --chemistry: #c83232;
+  --chemistry-soft: #fff0f0;
+  --physics: #2367b1;
+  --physics-soft: #eef5ff;
+  --shadow: 0 18px 45px rgba(24, 34, 56, .12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: #f2f5f9;
+}
+
+.site-header {
+  min-height: 68vh;
+  display: grid;
+  align-content: center;
+  gap: 28px;
+  padding: 48px clamp(18px, 5vw, 72px);
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(8, 24, 48, .88), rgba(18, 68, 122, .68)),
+    url("assets/year7-physics-ko.png") center / cover;
+}
+
+.site-header h1 {
+  max-width: 860px;
+  margin: 0;
+  font-size: clamp(42px, 7vw, 96px);
+  line-height: .95;
+  letter-spacing: 0;
+}
+
+.intro {
+  max-width: 720px;
+  font-size: clamp(17px, 2vw, 23px);
+  line-height: 1.45;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.subject-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.subject-jump a,
+button,
+.resource-link {
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.subject-jump a {
+  padding: 12px 16px;
+  color: var(--ink);
+  background: white;
+  text-decoration: none;
+}
+
+.teacher-reset {
+  padding: 12px 16px;
+  color: white;
+  background: #202b3e;
+  border: 1px solid rgba(255, 255, 255, .38);
+}
+
+main {
+  display: grid;
+  gap: 28px;
+  padding: 28px clamp(14px, 4vw, 48px) 56px;
+}
+
+.organisers,
+.subject-section {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 14px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+.organiser-grid,
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.organiser-card,
+.topic-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.organiser-card h3,
+.topic-card h3 {
+  margin: 0;
+  padding: 14px 16px;
+  color: white;
+  font-size: 22px;
+}
+
+.biology h3 { background: var(--biology); }
+.chemistry h3 { background: var(--chemistry); }
+.physics h3 { background: var(--physics); }
+
+.image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: white;
+  border-radius: 0;
+}
+
+.image-button img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.topic-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.topic-body {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.topic-card.biology { background: var(--biology-soft); }
+.topic-card.chemistry { background: var(--chemistry-soft); }
+.topic-card.physics { background: var(--physics-soft); }
+
+.summary {
+  margin: 0;
+  color: #2e3a4f;
+  line-height: 1.45;
+}
+
+.saved-score {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 32px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: white;
+  background: #202b3e;
+  font-weight: 900;
+}
+
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.keyword {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: white;
+  font-weight: 800;
+}
+
+.keyword:focus::after,
+.keyword:hover::after {
+  content: attr(data-definition);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 3;
+  width: min(260px, 70vw);
+  padding: 10px;
+  border-radius: 8px;
+  color: white;
+  background: #172033;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: var(--shadow);
+}
+
+.resource-row,
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.resource-link,
+.card-actions button,
+.quiz-actions button,
+.zoom-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 13px;
+  color: white;
+  background: var(--ink);
+  text-decoration: none;
+}
+
+.resource-link.secondary,
+.quiz-actions .secondary {
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+}
+
+dialog {
+  width: min(980px, calc(100vw - 24px));
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .35);
+}
+
+dialog::backdrop { background: rgba(8, 14, 26, .68); }
+
+.dialog-shell {
+  padding: 18px;
+  background: white;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.dialog-head h2 { margin: 0; }
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: white;
+  background: #202b3e;
+}
+
+.quiz-question {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.quiz-question p {
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.answers label {
+  display: flex;
+  gap: 8px;
+  align-items: start;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.answers label.correct { border-color: #1f8a4c; background: #e8f7ee; }
+.answers label.incorrect { border-color: #c83232; background: #fff0f0; }
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.score {
+  min-height: 28px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.image-dialog {
+  width: min(1280px, calc(100vw - 20px));
+}
+
+.image-shell { max-height: 92vh; }
+
+.zoom-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#zoomLabel {
+  min-width: 64px;
+  text-align: center;
+  font-weight: 900;
+}
+
+.image-pan {
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: #eef2f7;
+}
+
+.image-pan img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  transform-origin: top left;
+}
+
+@media (max-width: 640px) {
+  .site-header { min-height: 60vh; }
+  .section-heading { display: block; }
+  .answers { grid-template-columns: 1fr; }
+}

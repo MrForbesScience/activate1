@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Year 7 Science Revision</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Activate 1 homework and revision</p>
+      <h1>Year 7 Science Revision</h1>
+      <p class="intro">Choose a topic, revise the key words, zoom into the knowledge organiser, then complete a 10-question quiz drawn from a 30-question bank.</p>
+    </div>
+    <nav class="subject-jump" aria-label="Subject links">
+      <a href="#biology">Biology</a>
+      <a href="#chemistry">Chemistry</a>
+      <a href="#physics">Physics</a>
+      <button type="button" class="teacher-reset" id="resetScoresButton">Teacher reset scores</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="organisers" aria-labelledby="organiser-title">
+      <div class="section-heading">
+        <p class="eyebrow">Knowledge organisers</p>
+        <h2 id="organiser-title">Expand and Zoom</h2>
+      </div>
+      <div class="organiser-grid">
+        <article class="organiser-card biology">
+          <h3>Biology organiser</h3>
+          <button class="image-button" data-image="assets/year7-biology-ko.png" data-title="Year 7 Biology Knowledge Organiser">
+            <img src="assets/year7-biology-ko.png" alt="Year 7 biology knowledge organiser for cells, body systems and reproduction">
+          </button>
+        </article>
+        <article class="organiser-card chemistry">
+          <h3>Chemistry organiser</h3>
+          <button class="image-button" data-image="assets/year7-chemistry-ko.png" data-title="Year 7 Chemistry Knowledge Organiser">
+            <img src="assets/year7-chemistry-ko.png" alt="Year 7 chemistry knowledge organiser for particles, atoms, reactions, acids and alkalis">
+          </button>
+        </article>
+        <article class="organiser-card physics">
+          <h3>Physics organiser</h3>
+          <button class="image-button" data-image="assets/year7-physics-ko.png" data-title="Year 7 Physics Knowledge Organiser">
+            <img src="assets/year7-physics-ko.png" alt="Year 7 physics knowledge organiser for forces, sound, light and space">
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section id="biology" class="subject-section biology" aria-labelledby="biology-title">
+      <div class="section-heading">
+        <p class="eyebrow">Green topics</p>
+        <h2 id="biology-title">Biology</h2>
+      </div>
+      <div class="topic-grid" data-subject="biology"></div>
+    </section>
+
+    <section id="chemistry" class="subject-section chemistry" aria-labelledby="chemistry-title">
+      <div class="section-heading">
+        <p class="eyebrow">Red topics</p>
+        <h2 id="chemistry-title">Chemistry</h2>
+      </div>
+      <div class="topic-grid" data-subject="chemistry"></div>
+    </section>
+
+    <section id="physics" class="subject-section physics" aria-labelledby="physics-title">
+      <div class="section-heading">
+        <p class="eyebrow">Blue topics</p>
+        <h2 id="physics-title">Physics</h2>
+      </div>
+      <div class="topic-grid" data-subject="physics"></div>
+    </section>
+  </main>
+
+  <dialog class="quiz-dialog" id="quizDialog">
+    <form method="dialog" class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow" id="quizSubject">Quiz</p>
+          <h2 id="quizTitle">Topic quiz</h2>
+        </div>
+        <button class="icon-button" value="close" aria-label="Close quiz">x</button>
+      </div>
+      <div id="quizBody"></div>
+      <div class="quiz-actions">
+        <button type="button" class="secondary" id="newQuizButton">New 10 questions</button>
+        <button type="button" id="markQuizButton">Mark quiz</button>
+      </div>
+      <p class="score" id="quizScore" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog class="image-dialog" id="imageDialog">
+    <div class="dialog-shell image-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Knowledge organiser</p>
+          <h2 id="imageTitle">Organiser</h2>
+        </div>
+        <button class="icon-button" id="closeImageButton" aria-label="Close organiser">x</button>
+      </div>
+      <div class="zoom-controls" aria-label="Zoom controls">
+        <button id="zoomOutButton" type="button">-</button>
+        <span id="zoomLabel">100%</span>
+        <button id="zoomInButton" type="button">+</button>
+        <button id="zoomResetButton" type="button">Reset</button>
+      </div>
+      <div class="image-pan">
+        <img id="expandedImage" alt="">
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
